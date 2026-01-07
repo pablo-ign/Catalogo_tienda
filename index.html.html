@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles de Amor - Catálogo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff5f7;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(225, 29, 72, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #e11d48, #fb7185);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Ajuste para que el logo se vea bien arriba */
+        .logo-img {
+            max-height: 70px; /* Un poco más grande para que resalte */
+            width: auto;
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-2 flex justify-between items-center">
+            <div class="flex items-center">
+                <!-- Contenedor del Logo: Ahora es el único elemento aquí -->
+                <a href="#">
+                    <img src="" alt="Logo" class="logo-img hidden" id="main-logo">
+                    
+                    <!-- Respaldo solo si el logo falla -->
+                    <div id="logo-fallback" class="flex items-center space-x-2">
+                        <span class="text-2xl text-rose-600">❤️</span>
+                        <h1 class="text-xl md:text-2xl font-bold gradient-text">Detalles de Amor</h1>
+                    </div>
+                </a>
+            </div>
+            
+            <nav class="hidden md:flex space-x-6 text-gray-600">
+                <a href="#" class="hover:text-rose-500 transition">Inicio</a>
+                <a href="#catalogo" class="hover:text-rose-500 transition">Arreglos</a>
+                <a href="#complementos" class="hover:text-rose-500 transition">Complementos</a>
+                <a href="#contacto" class="hover:text-rose-500 transition">Contacto</a>
+            </nav>
+            
+            <a href="#catalogo" id="btn-pide-ahora" class="bg-rose-500 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-rose-600 transition shadow-md shadow-rose-100">Pide Ahora</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-rose-50 py-16 md:py-24 overflow-hidden text-center">
+        <div class="container mx-auto px-4 relative z-10">
+            <span class="inline-block px-4 py-1 bg-rose-100 text-rose-600 rounded-full text-xs font-bold uppercase tracking-widest mb-4">Especial de San Valentín</span>
+            <h2 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6">Regala sonrisas este <br><span class="text-rose-500">Día del Cariño</span></h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-10 text-lg">Descubre nuestra colección exclusiva de arreglos y los complementos perfectos para sorprender.</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#catalogo" class="bg-rose-500 text-white px-8 py-3 rounded-xl font-bold text-lg hover:bg-rose-600 transition shadow-lg shadow-rose-200">Ver Catálogo</a>
+                <a href="#complementos" class="bg-white text-rose-500 border border-rose-200 px-8 py-3 rounded-xl font-bold text-lg hover:bg-rose-50 transition">Ver Complementos</a>
+            </div>
+        </div>
+        <div class="absolute top-0 -left-10 w-64 h-64 bg-rose-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+        <div class="absolute bottom-0 -right-10 w-64 h-64 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+    </section>
+
+    <!-- Arreglos Principales -->
+    <section id="catalogo" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Arreglos Especiales</h2>
+                <div class="w-20 h-1 bg-rose-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-12" id="filter-buttons">
+                <button onclick="filterProducts('todos')" class="filter-btn active bg-rose-500 text-white px-6 py-2 rounded-full font-medium">Todos</button>
+                <button onclick="filterProducts('ramos')" class="filter-btn bg-gray-100 text-gray-600 px-6 py-2 rounded-full font-medium hover:bg-rose-100 transition">Ramos</button>
+                <button onclick="filterProducts('cajas')" class="filter-btn bg-gray-100 text-gray-600 px-6 py-2 rounded-full font-medium hover:bg-rose-100 transition">Cajas</button>
+                <button onclick="filterProducts('especiales')" class="filter-btn bg-gray-100 text-gray-600 px-6 py-2 rounded-full font-medium hover:bg-rose-100 transition">Especiales</button>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Se cargan vía JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Nueva Sección de Complementos -->
+    <section id="complementos" class="py-16 bg-rose-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Complementos Perfectos</h2>
+                <p class="text-gray-500">Agrega un toque extra a tu detalle principal</p>
+                <div class="w-20 h-1 bg-rose-500 mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div id="complement-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <!-- Se cargan vía JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">¿Deseas algo personalizado?</h2>
+            <p class="text-gray-400 mb-8">Escríbenos y con gusto armamos el detalle que imaginas.</p>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-12">
+                <div class="flex items-center space-x-3">
+                    <span class="bg-gray-800 p-3 rounded-full text-rose-500">📍</span>
+                    <span>Envío a domicilio disponible</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="bg-gray-800 p-3 rounded-full text-rose-500">📞</span>
+                    <span id="display-number">+502 5126 6559</span>
+                </div>
+            </div>
+            <p class="text-gray-500 text-sm">&copy; 2026 Detalles de Amor. Hecho con amor.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- CONFIGURACIÓN ---
+        const RAW_NUMBER = "50251266559"; 
+        const WHATSAPP_NUMBER = RAW_NUMBER.replace(/\s+/g, ''); 
+
+        // URL del logo (usando el formato directo para visualizarlo)
+        const LOGO_URL = "https://i.postimg.cc/4ykbKdpW/Whats_App_Image_2026_01_07_at_11_49_07_AM.jpg"; 
+
+        // 1. ARREGLOS PRINCIPALES
+        const catalogData = [
+            {
+                id: 1,
+                nombre: "Ramo rosas rojas",
+                descripcion: "6 rosas eternas con mariposa y tarjeta personalizada.",
+                precio: "Q75.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/C1fsLDn9/Whats_App_Image_2026_01_07_at_11_32_29_AM.jpg"
+            },
+            {
+                id: 2,
+                nombre: "Rosas Rosadas",
+                descripcion: "Ramo de 6 rosas mas corona, mariposa y tarjeta personalizada.",
+                precio: "Q85.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/Px8QrZvR/Whats_App_Image_2026_01_07_at_11_32_29_AM_(1).jpg"
+            },
+            {
+                id: 3,
+                nombre: "Ramo blanco y rosa",
+                descripcion: "Ramo de 12 rosas.",
+                precio: "Q100.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/C1fsLDn6/Whats_App_Image_2026_01_07_at_11_32_30_AM.jpg"
+            },
+            {
+                id: 4,
+                nombre: "Ramo Dorado",
+                descripcion: "Ramo de 12 rosas con dos mariposas",
+                precio: "Q110.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/pTnJX85G/Whats_App_Image_2026_01_07_at_11_32_30_AM_(1).jpg"
+            },
+            {
+                id: 5,
+                nombre: "Ramo Rojo Pasion",
+                descripcion: "Ramo de 12 rosas y mariposa",
+                precio: "Q105.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/XJyk7FBx/Whats_App_Image_2026_01_07_at_11_32_31_AM.jpg"
+            },
+            {
+                id: 6,
+                nombre: "Ramo chocolates",
+                descripcion: "Ramo de 12 rosas con 6 chocolates y mariposa",
+                precio: "Q175.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/G2sxhYTQ/Whats_App_Image_2026_01_07_at_11_32_32_AM.jpg"
+            },
+            {
+                id: 7,
+                nombre: "Caja sorpresa",
+                descripcion: "Caja con golosinas y tarjetas personalizadas",
+                precio: "Q100.00",
+                categoria: "cajas",
+                imagen: "https://i.postimg.cc/rmtNFWRN/Whats_App_Image_2026_01_07_at_11_32_32_AM_(1).jpg"
+            },
+            {
+                id: 8,
+                nombre: "Caja de chocolates",
+                descripcion: "Diferentes tipos de chocolates mas tarjeta personalizada y hot wheels",
+                precio: "Q175.00",
+                categoria: "cajas",
+                imagen: "https://i.postimg.cc/SszfN8YL/Whats_App_Image_2026_01_07_at_11_32_33_AM.jpg"
+            },
+            {
+                id: 9,
+                nombre: "Caja Artesanal",
+                descripcion: "Caja con flores de papel y jabones artesanales",
+                precio: "Q150.00",
+                categoria: "cajas",
+                imagen: "https://i.postimg.cc/G2sxhYTG/Whats_App_Image_2026_01_07_at_11_32_33_AM_(2).jpg"
+            },
+            {
+                id: 10,
+                nombre: "Caja de Maquillaje",
+                descripcion: "Caja con maquillaje tu eliges la tematica",
+                precio: "Q125.00",
+                categoria: "cajas",
+                imagen: "https://i.postimg.cc/KYSwtntf/Whats_App_Image_2026_01_07_at_1_44_28_PM.jpg"
+            },
+            {
+                id: 11,
+                nombre: "Ramo hotweel",
+                descripcion: "Ramo de un hotweel mas tarjeta personalizada",
+                precio: "Q30.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/fLFx0v01/Whats_App_Image_2026_01_07_at_1_29_05_PM.jpg"
+            },
+            {
+                id: 12,
+                nombre: "Ramo hotweels 2",
+                descripcion: "Ramo de 3 hotweels mas foto/tarjeta personalizada",
+                precio: "Q50.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/qRY8CGCS/Whats_App_Image_2026_01_07_at_1_29_48_PM.jpg"
+            },
+            {
+                id: 13,
+                nombre: "Ramo hotweels 3",
+                descripcion: "Ramo de 2 hotweels con flores hechas de limpiapipas",
+                precio: "Q60.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/HxKQ7t7f/Whats_App_Image_2026_01_07_at_1_31_02_PM.jpg"
+            },
+            {
+                id: 14,
+                nombre: "Ramo hotweels grande",
+                descripcion: "Ramo de 7 hotweels adornado",
+                precio: "Q90.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/vBjW6v6J/Whats_App_Image_2026_01_07_at_1_31_41_PM.jpg"
+            },
+            {
+                id: 15,
+                nombre: "Ramo hotweels chocolate",
+                descripcion: "Ramo de 5 hotweels con chocolates",
+                precio: "Q75.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/gJ5v6K6t/Whats_App_Image_2026_01_07_at_1_33_31_PM.jpg"
+            },
+            {
+                id: 16,
+                nombre: "Ramo girasoles",
+                descripcion: "Ramo de 6 flores hechas de limpiapipa",
+                precio: "Q50.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/wvsQTJRs/Whats_App_Image_2026_01_07_at_11_32_33_AM_(3).jpg"
+            },
+            {
+                id: 17,
+                nombre: "Ramo de flores",
+                descripcion: "Ramo de 18 flores hechas de limpiapipa",
+                precio: "Q125.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/xCb3THNk/Whats_App_Image_2026_01_07_at_11_32_33_AM_(4).jpg"
+            },
+            {
+                id: 18,
+                nombre: "Arreglo de flores",
+                descripcion: "Flores de diferentes tipos hechas de limpiapipas",
+                precio: "Q125.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/MGLYStH0/Whats_App_Image_2026_01_07_at_11_32_33_AM_(5).jpg"
+            },
+            {
+                id: 19,
+                nombre: "Ramo de gomitas",
+                descripcion:"Ramo de gomitas de diferentes sabores",
+                precio: "Q75.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/QMzq3SCF/Whats_App_Image_2026_01_07_at_11_32_34_AM_(1).jpg"
+            },
+            {
+                id: 20,
+                nombre: "Ramo de gomitas acidas",
+                descripcion:"Ramo de gomitas en su mayoria acidas incluye moño",
+                precio: "Q65.00",
+                categoria: "ramos",
+                imagen: "https://i.postimg.cc/cJzcSTC6/Whats_App_Image_2026_01_07_at_11_32_34_AM_(3).jpg"
+            },
+            {
+                id: 21,
+                nombre: "Caja Futbolista",
+                descripcion:"Caja de golosinas con tematica de tu jugador o equipo favorito",
+                precio: "Q80.00",
+                categoria: "cajas",
+                imagen: "https://i.postimg.cc/vZdsbFDM/Whats_App_Image_2026_01_07_at_2_42_32_PM_(1).jpg"
+            },
+            {
+                id: 22,
+                nombre: "Caja Hotweel",
+                descripcion:"Caja de golosinas mas carros hotweel con tarjeta personalizada",
+                precio: "Q70.00",
+                categoria: "cajas",
+                imagen: "https://i.postimg.cc/y8zHs4WY/Whats_App_Image_2026_01_07_at_2_42_32_PM.jpg"
+            },
+
+        ];
+
+        // 2. COMPLEMENTOS
+        const complementData = [
+            {
+                nombre: "Mariposa artificial",
+                precio: "Q10.00",
+                imagen: "https://i.postimg.cc/4dGZPCRY/Whats_App_Image_2026_01_07_at_2_35_44_PM_(4).jpg"
+            },
+            {
+                nombre: "Corona",
+                precio: "Q25.00",
+                imagen: "https://i.postimg.cc/W3Vj8Rct/Whats_App_Image_2026_01_07_at_2_35_44_PM_(3).jpg"
+            },
+            {
+                nombre: "Globo Metálico",
+                precio: "Q30.00",
+                imagen: "https://i.postimg.cc/ydKBjqCN/Whats_App_Image_2026_01_07_at_2_35_44_PM_(2).jpg"
+            },
+            {
+                nombre: "Tarjeta Personalizada",
+                precio: "Q15.00",
+                imagen: "https://i.postimg.cc/DZhF6V30/Whats_App_Image_2026_01_07_at_2_35_44_PM_(1).jpg"
+            },
+            {
+                nombre: "Caja de chocolates",
+                precio: "Q40.00",
+                imagen: "https://i.postimg.cc/nz1xwdnL/Whats_App_Image_2026_01_07_at_2_35_44_PM.jpg"
+            },
+            {
+                nombre: "Peluche",
+                precio: "Q55.00",
+                imagen: "https://i.postimg.cc/9MB2NxcM/Whats_App_Image_2026_01_07_at_2_35_43_PM.jpg"
+            },
+            {
+                nombre: "Moño",
+                precio: "Q20.00",
+                imagen: "https://i.postimg.cc/TwxG08vx/Whats_App_Image_2026_01_07_at_2_35_44_PM_(5).jpg"
+            }
+        ];
+
+        function renderProducts(products) {
+            const grid = document.getElementById('product-grid');
+            if(!grid) return;
+            grid.innerHTML = '';
+            products.forEach(p => {
+                grid.innerHTML += `
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover transition duration-300">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="${p.imagen}" alt="${p.nombre}" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-rose-600 font-bold text-sm shadow-sm">${p.precio}</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">${p.nombre}</h3>
+                            <p class="text-gray-500 text-sm mb-6">${p.descripcion}</p>
+                            <a href="https://wa.me/${WHATSAPP_NUMBER}?text=Hola! Quiero el arreglo: ${encodeURIComponent(p.nombre)}" target="_blank"
+                               class="block w-full text-center bg-rose-50 text-rose-600 font-semibold py-3 rounded-xl hover:bg-rose-500 hover:text-white transition">Ordenar</a>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function renderComplements() {
+            const grid = document.getElementById('complement-grid');
+            if(!grid) return;
+            grid.innerHTML = '';
+            complementData.forEach(c => {
+                grid.innerHTML += `
+                    <div class="bg-white p-3 rounded-2xl shadow-sm border border-rose-100 text-center card-hover transition">
+                        <img src="${c.imagen}" class="w-full h-32 object-cover rounded-xl mb-3">
+                        <h4 class="font-bold text-gray-800 text-sm mb-1">${c.nombre}</h4>
+                        <p class="text-rose-500 font-bold text-sm mb-3">${c.precio}</p>
+                        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=Hola! Quisiera agregar ${encodeURIComponent(c.nombre)} a mi pedido" target="_blank"
+                           class="inline-block text-xs bg-gray-50 text-gray-600 px-3 py-1 rounded-full hover:bg-rose-100 transition">Agregar</a>
+                    </div>`;
+            });
+        }
+
+        function filterProducts(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-rose-500', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-600');
+            });
+            event.target.classList.remove('bg-gray-100', 'text-gray-600');
+            event.target.classList.add('bg-rose-500', 'text-white');
+
+            if (category === 'todos') renderProducts(catalogData);
+            else renderProducts(catalogData.filter(p => p.categoria === category));
+        }
+
+        window.onload = () => {
+            const btnPideAhora = document.getElementById('btn-pide-ahora');
+            if (btnPideAhora) {
+                btnPideAhora.href = `https://wa.me/${WHATSAPP_NUMBER}?text=Hola! Quisiera información sobre el catálogo de San Valentín`;
+            }
+
+            // Lógica para cargar el logo y ocultar el texto de respaldo
+            if (LOGO_URL) {
+                const img = document.getElementById('main-logo');
+                const fallback = document.getElementById('logo-fallback');
+                img.src = LOGO_URL;
+                img.onload = () => {
+                    img.classList.remove('hidden');
+                    fallback.classList.add('hidden'); // Oculta el texto si el logo carga
+                };
+                img.onerror = () => {
+                    console.log("Error al cargar logo.");
+                    fallback.classList.remove('hidden'); // Muestra el texto si el logo falla
+                }
+            }
+            
+            renderProducts(catalogData);
+            renderComplements();
+        };
+    </script>
+</body>
+</html>
